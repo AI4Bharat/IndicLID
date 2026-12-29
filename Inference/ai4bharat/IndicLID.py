@@ -186,16 +186,15 @@ class IndicLID():
         # count total number of characters in string
         input_len = len(list(input))
 
-        # count special character spaces and newline in string
+        # Count special characters and whitespace once, including newlines.
         special_char_pattern = re.compile('[@_!#$%^&*()<>?/\|}{~:]')
         special_char_matches = special_char_pattern.findall(input)
         special_chars = len(special_char_matches)
         
-        spaces = len(re.findall('\s', input))
-        newlines = len(re.findall('\n', input))
+        whitespace = len(re.findall(r'\s', input))
 
         # subtract total-special character counts
-        total_chars = input_len - (special_chars + spaces + newlines)
+        total_chars = input_len - (special_chars + whitespace)
 
         # count the number of english character and digit in string
         en_pattern = re.compile('[a-zA-Z0-9]')
@@ -215,7 +214,7 @@ class IndicLID():
             return output_dict
         
         # inference for fasttext native script model
-        input_texts = [line[1] for line in input_list]
+        input_texts = [line[1].replace('\n', ' ') for line in input_list]
         IndicLID_FTN_predictions = self.IndicLID_FTN.predict(input_texts)
         
         # add result of input directly to output_dict
@@ -232,7 +231,7 @@ class IndicLID():
         
         # 1st stage
         # inference for fasttext roman script model
-        input_texts = [line[1] for line in input_list]
+        input_texts = [line[1].replace('\n', ' ') for line in input_list]
         IndicLID_FTR_predictions = self.IndicLID_FTR.predict(input_texts)
         
         IndicLID_BERT_inputs = []
